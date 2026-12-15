@@ -19,9 +19,11 @@ function myDropTarget(props) {
     accept
   }))
 
-  return <div ref={drop}>Drop Target</div>
+  return <div ref={(node) => { drop(node) }}>Drop Target</div>
 }
 ```
+
+React 19 callback refs can return a cleanup function or nothing, not the connector's result. Call the connector with `null` too, so it detaches when React clears the ref.
 
 #### Parameters
 
