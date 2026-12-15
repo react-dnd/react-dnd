@@ -20,14 +20,16 @@ function DraggableComponent(props) {
     item: { id }
   }))
   return collected.isDragging ? (
-    <div ref={dragPreview} />
+    <div ref={(node) => { dragPreview(node) }} />
   ) : (
-    <div ref={drag} {...collected}>
+    <div ref={(node) => { drag(node) }} {...collected}>
       ...
     </div>
   )
 }
 ```
+
+React 19 callback refs can return a cleanup function or nothing, not the connector's result. Call the connector with `null` too, so it detaches when React clears the ref.
 
 #### Parameters
 
